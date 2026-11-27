@@ -228,7 +228,7 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding-block:28px 110px
 .clapper.clap .bA{animation:none;background:#86a8f2;transform:translateZ(-1px) scale(.78);box-shadow:0 0 14px #86a8f2}
 .clapper.clap .obj{transform:rotateX(14deg) rotateY(-14deg) translateY(2px)}
 
-.panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 108px);width:min(380px,calc(100vw - 32px));z-index:69;
+.panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));z-index:69;
   border:1px solid var(--navy);border-radius:16px;background:rgba(8,8,11,.97);backdrop-filter:blur(14px);padding:20px;
   opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transform-origin:bottom right;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .3s;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .panel.open{opacity:1;visibility:visible;transform:none}
@@ -328,6 +328,26 @@ body.edit .note.pub{display:none}
 .soon{display:inline-block;padding:5px 10px;border:1px dashed var(--line);border-radius:6px}
 @media(max-width:640px){.xrow{grid-template-columns:1fr;gap:10px}}
 
+
+/* ---- minimal pass ---- */
+.hero{grid-template-columns:1.1fr .9fr;padding-block:88px 24px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:48px}}
+.padcell{display:grid;place-items:center;min-height:340px}
+.clapper{position:relative;right:auto;bottom:auto;flex-direction:column;gap:22px}
+.clapper:hover .lbl{transform:translateY(-2px)}
+.clapper .lbl{background:transparent;backdrop-filter:none}
+.c3d{width:112px;height:84px;perspective:420px;zoom:3.2;margin:14px}
+.clapper .lbl{order:2}
+.bA{animation-duration:2.4s}
+@media(max-width:900px){.c3d{zoom:2.4;margin:8px}}
+section{padding-block:96px 8px}
+.game,.ch,.xrow{background:none}
+.game{min-height:200px}
+.game:hover,.ch:hover,.step:hover,.tool:hover{transform:none}
+.xrow:hover{background:none}
+.ch::before,.step::after{display:none}
+footer{margin-top:80px;padding-bottom:48px}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -351,16 +371,22 @@ body.edit .note.pub{display:none}
   <div class="wrap">
     <div class="hero">
       <div>
-        <div class="badge mono hero-in" style="--d:0"><i></i> Game portfolio</div>
         <h1 class="hero-in" style="--d:1">Roblox, Minecraft and <em>beyond</em>.</h1>
-        <p class="lead hero-in" style="--d:2">Welcome to AnaniasLopes, the game portfolio of Ananias Lopes: videos, projects and experience, with the main focus on Roblox and Minecraft.</p>
-        <div class="chips hero-in" style="--d:3;margin:0 0 28px"><span class="chip on">Roblox</span><span class="chip on">Minecraft</span><span class="chip">+ more games</span></div>
+        <p class="lead hero-in" style="--d:2">Game portfolio of Ananias Lopes. Videos, projects and experience, focused on Roblox and Minecraft.</p>
         <div class="cta-row hero-in" style="--d:4">
           <a class="btn" href="#work">Watch the videos
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
           </a>
-          <button class="btn ghost" data-open-panel>Talk to me</button>
         </div>
+      </div>
+      <div class="padcell hero-in" style="--d:3">
+  <button class="clapper" id="clapper" aria-label="Talk to me" aria-expanded="false">
+  <span class="lbl">Press <b>A</b> to talk</span>
+  <span class="c3d"><span class="obj"><span class="shell">
+    <span class="dpad"></span><span class="stk s1"></span><span class="stk s2"></span>
+    <span class="bt bY"></span><span class="bt bX"></span><span class="bt bB"></span><span class="bt bA"></span>
+  </span></span></span>
+</button>
       </div>
     </div>
 
@@ -416,7 +442,7 @@ body.edit .note.pub{display:none}
     </section>
 
     <footer>
-      <span>AnaniasLopes &middot; Game portfolio by Ananias Lopes</span>
+      <span>AnaniasLopes</span>
       <span>Rio Branco, AC &middot; UTC&minus;5 &middot; available worldwide</span>
     </footer>
   </div>
@@ -428,13 +454,7 @@ body.edit .note.pub{display:none}
   <p>Message me on the app you already use.</p>
   <div id="panelList"></div>
 </div>
-<button class="clapper" id="clapper" aria-label="Talk to me" aria-expanded="false">
-  <span class="lbl">Press <b>A</b> to talk</span>
-  <span class="c3d"><span class="obj"><span class="shell">
-    <span class="dpad"></span><span class="stk s1"></span><span class="stk s2"></span>
-    <span class="bt bY"></span><span class="bt bX"></span><span class="bt bB"></span><span class="bt bA"></span>
-  </span></span></span>
-</button>
+
 
 <!-- lightbox -->
 <input type="file" id="oneF" accept="video/*" hidden>
