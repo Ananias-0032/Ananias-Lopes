@@ -396,11 +396,11 @@ footer{margin-top:80px;padding-bottom:48px}
       <div class="stage rv" id="stage" aria-label="Video orbit"><div class="ring" id="ring"></div></div>
       <div class="orbit-ui">
         <button class="arrow" id="prev" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="now"><span class="mono" id="nowState">Coming soon</span><b id="nowNum">01 / 04</b></div>
+        <div class="now"><span class="mono" id="nowState">Coming soon</span><b id="nowNum">01 / 05</b></div>
         <button class="arrow" id="next" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <p class="note pub" style="text-align:center;margin-inline:auto">Drag to spin. Click the video in front to play it.</p>
-      <p class="note ed" style="text-align:center;margin-inline:auto">Edit mode: click the front video to add one. Videos added here stay in this browser only. To publish them, use the <b>videos</b> folder (video-1.mp4 to video-4.mp4).</p>
+      <p class="note ed" style="text-align:center;margin-inline:auto">Edit mode: click the front video to add one. Videos added here stay in this browser only. To publish them, use the <b>videos</b> folder (video-1.mp4 to video-5.mp4).</p>
     </section>
 
     <!-- FOCUS -->
@@ -526,11 +526,11 @@ footer{margin-top:80px;padding-bottom:48px}
   }
   setTimeout(function(){rv.forEach(function(el){el.classList.remove('pre')})},6000);
 
-  /* ---------- 4 videos in an orbit ---------- */
+  /* ---------- 5 videos in an orbit ---------- */
   var EDIT=location.hash==='#edit';
   if(EDIT)document.body.classList.add('edit');
   var html=document.documentElement,db=null;
-  var NV=4,N=8,STEP=360/N;
+  var NV=5,N=10,STEP=360/N;
   var ring=$('#ring'),stage=$('#stage'),cards=[],V=[],R=500,r=0,vel=0,target=null,dragging=false,hover=false,lbOpen=false,lastFront=-1,pending=0;
   var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>';
   var XICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -544,7 +544,7 @@ footer{margin-top:80px;padding-bottom:48px}
   function vids(l){return [].slice.call(l).filter(function(f){return f.type.indexOf('video')===0})}
 
   for(var k=0;k<NV;k++)V.push({url:null,blob:false});
-  /* 8 cards on the ring: each of the 4 videos appears twice (opposite sides) */
+  /* 10 cards on the ring: each of the 5 videos appears twice (opposite sides) */
   for(var i=0;i<N;i++){
     var el=document.createElement('div');el.className='card';
     el.innerHTML='<span class="num">0'+(i%NV+1)+'</span><div class="plus">'+PLUS+'<span>Add video</span></div><div class="soon-t">Coming soon</div>';
@@ -576,7 +576,7 @@ footer{margin-top:80px;padding-bottom:48px}
     del(k);updateNow();
   }
 
-  /* hosted files: videos/video-1.mp4 ... videos/video-4.mp4 */
+  /* hosted files: videos/video-1.mp4 ... videos/video-5.mp4 */
   function tryLoad(url,ok){var v=document.createElement('video');v.preload='metadata';v.muted=true;v.onloadedmetadata=function(){ok();v.removeAttribute('src');v.load()};v.onerror=function(){};v.src=url}
   V.forEach(function(x,k){var u='videos/video-'+(k+1)+'.mp4';tryLoad(u,function(){if(!V[k].url)setVideo(k,u,false)})});
 
