@@ -530,7 +530,7 @@ footer{margin-top:80px;padding-bottom:48px}
   var EDIT=location.hash==='#edit';
   if(EDIT)document.body.classList.add('edit');
   var html=document.documentElement,db=null;
-  var NV=5,N=10,STEP=360/N;
+  var NV=5,N=5,STEP=360/N;
   var ring=$('#ring'),stage=$('#stage'),cards=[],V=[],R=500,r=0,vel=0,target=null,dragging=false,hover=false,lbOpen=false,lastFront=-1,pending=0;
   var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>';
   var XICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -544,7 +544,7 @@ footer{margin-top:80px;padding-bottom:48px}
   function vids(l){return [].slice.call(l).filter(function(f){return f.type.indexOf('video')===0})}
 
   for(var k=0;k<NV;k++)V.push({url:null,blob:false});
-  /* 10 cards on the ring: each of the 5 videos appears twice (opposite sides) */
+  /* 5 cards on the ring: one per video, no repeats */
   for(var i=0;i<N;i++){
     var el=document.createElement('div');el.className='card';
     el.innerHTML='<span class="num">0'+(i%NV+1)+'</span><div class="plus">'+PLUS+'<span>Add video</span></div><div class="soon-t">Coming soon</div>';
@@ -582,7 +582,7 @@ footer{margin-top:80px;padding-bottom:48px}
 
   function layout(){
     var cw=cards[0].el.offsetWidth||280;
-    R=Math.round(((cw+10)/2)/Math.tan(Math.PI/N));
+    R=Math.round(((cw+40)/2)/Math.tan(Math.PI/N));
     cards.forEach(function(c,i){c.el.style.transform='rotateY('+(i*STEP)+'deg) translateZ('+R+'px)'});
   }
   layout();addEventListener('resize',layout);
