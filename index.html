@@ -129,6 +129,13 @@ section{padding-block:80px 8px;scroll-margin-top:90px}
 .count{font-family:var(--f-mono);font-size:13px;color:var(--accent);padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums}
 
 /* lightbox */
+.shorts{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.short{position:relative;width:clamp(180px,22vw,250px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;cursor:pointer;padding:0;transition:border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.short:hover{border-color:var(--accent);transform:translateY(-4px)}
+.short video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.short .pl{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:rgba(10,10,13,.75);border:1px solid var(--line);display:grid;place-items:center}
+.short .pl svg{width:14px;height:14px;fill:var(--fg)}
+.short .no{position:absolute;left:12px;top:10px;font:500 11px 'IBM Plex Mono',monospace;color:#fff;opacity:.8;text-shadow:0 1px 4px #000}
 #lb{position:fixed;inset:0;z-index:150;display:none;place-items:center;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
 #lb.on{display:grid;animation:fade .3s}
 @keyframes fade{from{opacity:0}}
@@ -359,7 +366,7 @@ footer{margin-top:80px;padding-bottom:48px}
   <nav class="nav">
     <a class="logo" href="#top" aria-label="Home"><b></b>AnaniasLopes</a>
     <div class="links">
-      <a href="#work">Videos</a><a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#work">Long form</a><a href="#shorts">Shorts</a><a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </div>
     <button class="btn" data-open-panel>Talk to me
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -392,7 +399,7 @@ footer{margin-top:80px;padding-bottom:48px}
 
     <!-- WORK -->
     <section id="work" style="padding-top:24px">
-      <div class="sec-head rv"><div><span class="mono">Videos</span><h2>Pick a video, <em>press play</em></h2></div></div>
+      <div class="sec-head rv"><div><span class="mono">Videos &middot; 16:9</span><h2>Long <em>form</em></h2></div></div>
       <div class="stage rv" id="stage" aria-label="Video orbit"><div class="ring" id="ring"></div></div>
       <div class="orbit-ui">
         <button class="arrow" id="prev" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -401,6 +408,12 @@ footer{margin-top:80px;padding-bottom:48px}
       </div>
       <p class="note pub" style="text-align:center;margin-inline:auto">Drag to spin. Click the video in front to play it.</p>
       <p class="note ed" style="text-align:center;margin-inline:auto">Edit mode: click the front video to add one. Videos added here stay in this browser only. To publish them, use the <b>videos</b> folder (video-1.mp4 to video-7.mp4).</p>
+    </section>
+
+    <!-- SHORTS -->
+    <section id="shorts">
+      <div class="sec-head rv"><div><span class="mono">Videos &middot; 9:16</span><h2>Short <em>form</em></h2></div><p class="note" style="margin:0">Vertical clips for Shorts, Reels and TikTok.</p></div>
+      <div class="shorts rv" id="shortsRow"></div>
     </section>
 
     <!-- FOCUS -->
@@ -669,6 +682,12 @@ footer{margin-top:80px;padding-bottom:48px}
   requestAnimationFrame(frame);
 
   /* ---------- lightbox ---------- */
+  /* shorts: videos/short-1.mp4 ... */
+  var SH=1;(function(){var row=$('#shortsRow'),list=[];
+    for(var i=1;i<=SH;i++){list.push('videos/short-'+i+'.mp4?v=1');}
+    list.forEach(function(u,i){var b=document.createElement('button');b.className='short';b.setAttribute('aria-label','Play short '+(i+1));
+      b.innerHTML='<video muted playsinline preload="metadata" src="'+u+'#t=0.1"></video><span class="no">0'+(i+1)+'</span><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+      b.addEventListener('click',function(){openList(list,i)});row.appendChild(b)})})();
   var lb=$('#lb'),lbv=$('#lbv'),lbList=[],lbIdx=0;
   function openList(list,k){if(!list.length)return;lbList=list;lbIdx=Math.max(0,k);lbOpen=true;lbv.src=lbList[lbIdx];lb.classList.add('on');lbv.play().catch(function(){});html.classList.add('lock');
     cards.forEach(function(c){var v=$('video',c.el);if(v)v.pause()})}
