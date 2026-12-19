@@ -136,6 +136,16 @@ section{padding-block:80px 8px;scroll-margin-top:90px}
 .short .pl{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:rgba(10,10,13,.75);border:1px solid var(--line);display:grid;place-items:center}
 .short .pl svg{width:14px;height:14px;fill:var(--fg)}
 .short .no{position:absolute;left:12px;top:10px;font:500 11px 'IBM Plex Mono',monospace;color:#fff;opacity:.8;text-shadow:0 1px 4px #000}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.about-t p{font-size:clamp(17px,1.6vw,20px);line-height:1.65;color:var(--fg);margin:0 0 18px;max-width:56ch}
+.about-t p+p{color:var(--muted)}
+.about-t .btn{margin-top:8px}
+.about-f{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.about-f div{padding:18px 22px;border-top:1px solid var(--line)}
+.about-f div:first-child{border-top:0}
+.about-f dt{color:var(--muted);margin-bottom:6px}
+.about-f dd{margin:0;font-size:17px;color:var(--fg)}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
 #lb{position:fixed;inset:0;z-index:150;display:none;place-items:center;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
 #lb.on{display:grid;animation:fade .3s}
 @keyframes fade{from{opacity:0}}
@@ -366,7 +376,7 @@ footer{margin-top:80px;padding-bottom:48px}
   <nav class="nav">
     <a class="logo" href="#top" aria-label="Home"><b></b>AnaniasLopes</a>
     <div class="links">
-      <a href="#work">Long form</a><a href="#shorts">Shorts</a><a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#work">Long form</a><a href="#shorts">Shorts</a><a href="#about">About</a><a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </div>
     <button class="btn" data-open-panel>Talk to me
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -414,6 +424,24 @@ footer{margin-top:80px;padding-bottom:48px}
     <section id="shorts">
       <div class="sec-head rv"><div><span class="mono">Videos &middot; 9:16</span><h2>Short <em>form</em></h2></div><p class="note" style="margin:0">Vertical clips for Shorts, Reels and TikTok.</p></div>
       <div class="shorts rv" id="shortsRow"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sec-head rv"><div><span class="mono">About</span><h2>About <em>me</em></h2></div></div>
+      <div class="about rv">
+        <div class="about-t">
+          <p>Hi, I&rsquo;m Ananias Lopes. I make videos about games, mostly Roblox and Minecraft, plus a few others I enjoy.</p>
+          <p>I work in both long form and short form, so a video can live on its own or be cut into vertical clips. Pick one above and press play, then say hi if you want to work together.</p>
+          <button class="btn" data-open-panel type="button">Talk to me</button>
+        </div>
+        <dl class="about-f">
+          <div><dt class="mono">Based in</dt><dd>Rio Branco, Acre, Brazil</dd></div>
+          <div><dt class="mono">Main games</dt><dd>Roblox &middot; Minecraft</dd></div>
+          <div><dt class="mono">Formats</dt><dd>Long form &middot; Shorts</dd></div>
+          <div><dt class="mono">Availability</dt><dd>Worldwide</dd></div>
+        </dl>
+      </div>
     </section>
 
     <!-- FOCUS -->
