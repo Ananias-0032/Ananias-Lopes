@@ -136,17 +136,19 @@ section{padding-block:80px 8px;scroll-margin-top:90px}
 .short .pl{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:rgba(10,10,13,.75);border:1px solid var(--line);display:grid;place-items:center}
 .short .pl svg{width:14px;height:14px;fill:var(--fg)}
 .short .no{position:absolute;left:12px;top:10px;font:500 11px 'IBM Plex Mono',monospace;color:#fff;opacity:.8;text-shadow:0 1px 4px #000}
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
-.about-t p{font-size:clamp(17px,1.6vw,20px);line-height:1.65;color:var(--fg);margin:0 0 18px;max-width:56ch}
+#about .sec-head{justify-content:center;text-align:center}
+.about{display:flex;flex-direction:column;align-items:center;text-align:center;gap:40px}
+.about-t{display:flex;flex-direction:column;align-items:center}
+.about-img{width:168px;height:168px;object-fit:cover;object-position:50% 50%;border-radius:50%;border:1px solid var(--line);display:block;margin:0 auto 28px;background:var(--surface)}
+.about-t p{font-size:clamp(17px,1.6vw,20px);line-height:1.65;color:var(--fg);margin:0 0 18px;max-width:58ch}
 .about-t p+p{color:var(--muted)}
 .about-t .btn{margin-top:8px}
-.about-img{width:132px;height:132px;object-fit:cover;object-position:50% 50%;border-radius:18px;border:1px solid var(--line);display:block;margin-bottom:26px;background:var(--surface)}
-.about-f{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
-.about-f div{padding:18px 22px;border-top:1px solid var(--line)}
-.about-f div:first-child{border-top:0}
+.about-f{margin:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.about-f div{padding:20px 22px;border-left:1px solid var(--line)}
+.about-f div:first-child{border-left:0}
 .about-f dt{color:var(--muted);margin-bottom:6px}
 .about-f dd{margin:0;font-size:17px;color:var(--fg)}
-@media(max-width:800px){.about{grid-template-columns:1fr}}
+@media(max-width:800px){.about-f{grid-template-columns:1fr 1fr}.about-f div:nth-child(3){border-left:0}.about-f div:nth-child(n+3){border-top:1px solid var(--line)}}
 #lb{position:fixed;inset:0;z-index:150;display:none;place-items:center;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
 #lb.on{display:grid;animation:fade .3s}
 @keyframes fade{from{opacity:0}}
